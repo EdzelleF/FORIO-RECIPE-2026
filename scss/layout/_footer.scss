@@ -1,0 +1,42 @@
+@use "../abstract/" as *;
+
+.footer {
+  padding: 2rem 0;
+  color: $clr--light;
+  background: $clr--dark;
+
+  &__wrapper {
+    @include between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  &__social {
+    display: flex;
+    gap: 2rem;
+
+    li a {
+      color: $clr--light;
+    }
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .footer {
+    text-align: center;
+
+    &__wrapper {
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    &__social {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+  }
+}

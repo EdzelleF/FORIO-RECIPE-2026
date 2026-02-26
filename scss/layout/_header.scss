@@ -1,0 +1,124 @@
+@use "../abstract/" as *;
+@use "../base/" as *;
+@use "../base/typography" as *;
+
+/* =========================
+   Header
+========================= */
+
+.header {
+  position: relative;
+  padding: 2rem 0;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+
+  &__wrapper {
+    @include between;
+    align-items: center;
+  }
+
+  &__logo {
+    h4 {
+      margin: 0;
+      font-family: $font-secondary;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: $clr--dark;
+    }
+
+    a {
+      text-decoration: none;
+    }
+  }
+
+  &__nav {
+    ul {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      li a {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: $clr--dark;
+        text-decoration: none;
+        transition: 0.3s ease;
+
+        &:hover {
+          color: $clr--primary;
+        }
+      }
+    }
+  }
+}
+
+/* =========================
+   Hamburger Menu
+========================= */
+
+.toggle__menu {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 1100;
+
+  span {
+    width: 26px;
+    height: 3px;
+    background: $clr--dark;
+    transition: 0.4s ease;
+  }
+
+  &.open {
+    span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+    }
+
+    span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+  }
+}
+
+/* =========================
+   Mobile Styles
+========================= */
+
+@include mediaQuery("768px") {
+
+  .toggle__menu {
+    display: flex;
+  }
+
+  .header__nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    height: 100vh;
+    background: #fff;
+    padding: 8rem 2rem 2rem;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+    transition: right 0.4s ease;
+    z-index: 1050;
+
+    ul {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    &.open {
+      right: 0;
+    }
+  }
+}
